@@ -1,13 +1,25 @@
-let products = ["Headphones", "Mouse", "Keyboard", "Monitor", "Charger"];
-let stock = [12, 0, 3, 8, 0];
-for(let i =0; i<stock.length; i++){
-    if(stock[i]>5){
-        console.log(`${products[i]}: ${stock[i]}: In stock`);
-    }
-    else if(stock[i]>=1 && stock[i]<=5){
-        console.log(`${products[i]}: ${stock[i]}: Low stock`);
-    }
-    else{
-        console.log(`${products[i]}: ${stock[i]}: Out of stock`);
-    }
+let originalAmount = 5500;
+let coupon = "SAVE10";
+let discount = 0;
+
+if (coupon === "SAVE10" && originalAmount >= 1000) {
+    discount = originalAmount * 0.10;
+    console.log(`Coupon Applied: ${coupon}`);
 }
+else if (coupon === "SAVE20" && originalAmount >= 3000) {
+    discount = originalAmount * 0.20;
+    console.log(`Coupon Applied: ${coupon}`);
+}
+else if (coupon === "SAVE30" && originalAmount >= 5000) {
+    discount = originalAmount * 0.30;
+    console.log(`Coupon Applied: ${coupon}`);
+}
+else {
+    console.log("Invalid coupon or minimum purchase amount not met.");
+}
+
+let finalAmount = originalAmount - discount;
+
+console.log(`Original Amount: Rs. ${originalAmount}`);
+console.log(`Discount: Rs. ${discount}`);
+console.log(`Final Amount: Rs. ${finalAmount}`);
